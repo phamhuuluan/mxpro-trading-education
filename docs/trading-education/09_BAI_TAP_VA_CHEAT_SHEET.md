@@ -73,7 +73,7 @@
 ### Câu 9. Trên tiểu khoản MXV hoặc ACM, nếu bạn đang giữ Long 5 (khả dụng 5) và muốn đóng một phần 2 hợp đồng ngay trên màn hình Vị thế mở, bạn thao tác thế nào?
 - A. Bấm Đóng tất cả → trên hộp thoại đóng hàng loạt sửa số lượng từ 5 xuống 2 → Xác nhận & nhập PIN.
 - B. Bấm Hủy lệnh trên Sổ lệnh.
-- C. Chuyển sang tab Vị thế đã đóng để sửa số lượng.
+- C. Chuyển sang tab Vị thế đóng để sửa số lượng.
 - D. Không có cách nào đóng một phần trên MXPro.
 
 > **Đáp án: A.** *Giải thích:* Trên MXV/ACM, đóng một phần qua chức năng Đóng vị thế được thực hiện bằng cách mở hộp thoại Đóng tất cả và chỉnh giảm số lượng muốn đóng (từ 1 đến khối lượng khả dụng).
@@ -132,7 +132,7 @@
 - C. Để sửa lệnh đang chờ.
 - D. Để xem các vị thế đã tất toán xong.
 
-> **Đáp án: B.** *Giải thích:* Vị thế mở gộp ròng theo hợp đồng; Chi tiết vị thế tách theo ngày giao dịch; Vị thế đã đóng hiển thị lịch sử đã tất toán.
+> **Đáp án: B.** *Giải thích:* Vị thế mở gộp ròng theo hợp đồng; Chi tiết vị thế tách theo ngày giao dịch; tab **Vị thế đóng** hiển thị lịch sử đã tất toán.
 
 ### Câu 17. Hiệu lực lệnh FOK ("Khớp toàn bộ hoặc hủy") hoạt động như thế nào?
 - A. Giữ lệnh đến hết phiên giao dịch trong ngày.
@@ -202,7 +202,7 @@
 3. **Tình huống 3:** Đang Flat. Đặt Bán Giới hạn 6 @ 500. Khớp 2, còn chờ 4. Người dùng bấm Hủy lệnh. Kết quả Sổ lệnh và Vị thế?
    - *Đáp án:* Sổ lệnh: **Đã huỷ** (đã khớp 2, còn chờ 0). Vị thế: vẫn là **Short 2 (`B2`)**.
 4. **Tình huống 4:** Đang Short 5 (`B5`, khả dụng 5) trên tiểu khoản MXV. Người dùng bấm Đóng tất cả, sửa số lượng thành 2 rồi xác nhận (khớp hết). Kết quả?
-   - *Đáp án:* Vị thế mở giảm còn **Short 3 (`B3`)**; 2 hợp đồng đã đóng ghi nhận Lãi/Lỗ thực hiện tại mục **Vị thế đã đóng**.
+   - *Đáp án:* Vị thế mở giảm còn **Short 3 (`B3`)**; 2 hợp đồng đã đóng ghi nhận lãi/lỗ đã thực hiện tại tab **Vị thế đóng**.
 5. **Tình huống 5:** Đang Long 4 (`M4`), có sẵn lệnh Bán Giới hạn 2 đang Chờ khớp. Vì sao bạn chỉ đóng nhanh được 2 hợp đồng trên màn hình Vị thế mở? Muốn đóng sạch cả 4 thì làm gì?
    - *Đáp án:* Vì 2 hợp đồng đang bị giữ cho lệnh Bán Giới hạn. Phải sang Sổ lệnh hủy lệnh Bán Giới hạn 2 để giải phóng khối lượng khả dụng lên 4, rồi đóng toàn bộ.
 6. **Tình huống 6:** Đang Long 3 @ 100 (hệ số 10, bỏ qua phí). Giá tăng lên 104 rồi giảm về 97. Tính Lãi/Lỗ tạm tính ở 2 mốc giá.
@@ -232,7 +232,10 @@
 
 ### 3. Tóm tắt nhanh thực tế trên MXPro
 - **4 loại lệnh:** `MARKET`, `LIMIT`, `STOP`, `STOP-LIMIT` (hiệu lực `DAY`, `GTC`, `GTD`, `IOC`, `FOK` tùy hợp đồng).
-- **4 mục Quản lý:** **Sổ lệnh** (sửa/hủy/xem lịch sử khớp), **Vị thế mở** (đóng 1 / đóng 1 phần / đóng tất cả), **Chi tiết vị thế** (tách theo ngày, chỉ xem), **Vị thế đã đóng** (lịch sử tất toán & Realized P&L, chỉ xem).
+- **4 tab Quản lý:** **Sổ lệnh** (thẻ lệnh, **Hủy tất cả**), **Vị thế mở** (bảng **Giá mua / Thị giá / KL / Lãi/Lỗ**, nút đóng dòng và **Đóng tất cả**), **Chi tiết vị thế** (chỉ xem), **Vị thế đóng** (lãi/lỗ đã chốt, chỉ xem).
+- **Đọc KL vị thế:** **M** = Long, **B** = Short. Màu chữ KL cùng màu cột **Lãi/Lỗ** (xanh = đang lãi). **B6** xanh trên ảnh là Short đang lãi.
+- **Đọc dòng Giá trên thẻ lệnh:** vế trái = giá đã khớp, vế phải = giá đã đặt. **KL** trên thẻ = đã khớp/đã đặt.
+- **Đóng một phần trên ACM:** trong **Đóng tất cả**, sửa số lượng. Nút đóng từng dòng không sửa số lượng.
 - **Sửa & Hủy lệnh:** Hủy được `Chờ khớp` & `Khớp 1 phần`. Riêng tiểu khoản **ACM** không sửa được lệnh `Khớp 1 phần`; **lệnh con TP/SL** chỉ sửa được giá (khóa khối lượng).
 - **Đóng vị thế riêng:** Hệ thống tự chọn chiều đối ứng, dùng lệnh Thị trường, khóa trần theo **khối lượng khả dụng**, và **không tự hủy** lệnh chờ độc lập.
 - **Khác biệt MXV/ACM vs. Futures:** Giao diện Vị thế mở, cách tính P&L tạm tính và thao tác đóng một phần khác nhau.

@@ -72,7 +72,7 @@ Hãy tưởng tượng bạn dùng điện thoại đặt mua **10 ly trà sữa
 ### 3. Trên MXPro
 - Mọi yêu cầu bạn đặt (đang chờ, khớp một phần, khớp hết, đã hủy, bị từ chối) nằm ở màn hình **Sổ lệnh**.
 - Khi bấm vào một dòng lệnh trong Sổ lệnh, bạn xem được chi tiết từng lần khớp (**Fill**).
-- Các hợp đồng bạn thực sự đang nắm giữ nằm ở màn hình **Vị thế mở** (Long hiển thị màu xanh có chữ **M**, Short hiển thị màu đỏ có chữ **B**).
+- Các hợp đồng đang nắm giữ nằm ở tab **Vị thế mở**. Cột **KL** ghi **M** + số nếu là Long, **B** + số nếu là Short. Màu chữ **KL** trên bảng đi theo lãi/lỗ: xanh khi đang lãi, đỏ khi đang lỗ. Ảnh thực tế có **B6** màu xanh vì Short 6 hợp đồng đang lãi.
 
 ### 4. Điều cần ghi nhớ
 - **Đặt lệnh ≠ Khớp lệnh.**
@@ -122,8 +122,8 @@ Giả sử mỗi 1 điểm giá của 1 hợp đồng X tương ứng với **10
   - Lãi đã thực hiện (**Realized P&L**, trước phí) = $(102 - 100) \times 10 \times 2 = +40$.
 
 ### 3. Trên MXPro
-- **Lãi/lỗ tạm tính** hiển thị ngay trên màn hình **Vị thế mở**, **Chi tiết vị thế**, thanh tiêu đề màn hình Đặt lệnh và mục **Tài sản**.
-- **Lãi/lỗ đã thực hiện** hiển thị trên màn hình **Vị thế đã đóng** và mục **Tài sản**.
+- **Lãi/lỗ tạm tính** của vị thế đang mở nằm ở cột **Lãi/Lỗ** trên tab **Vị thế mở** và tab **Chi tiết vị thế**. Ảnh Vị thế mở ghi cột này là **1,129,180** màu xanh.
+- **Lãi/lỗ đã thực hiện** nằm ở tab **Vị thế đóng** (trên ảnh, tab này bị cắt còn “Vị thế đó…”) và ở mục **Tài sản**. Ảnh không mở tab Vị thế đóng.
 
 ### 4. Kiểm tra hiểu bài
 > *Câu hỏi:* Tài khoản đang Long 1 hợp đồng giá 100, giá thị trường hiện tại là 110 nên màn hình báo đang lãi tạm tính +100. Bạn có chắc chắn sẽ thu được đúng +100 nếu ngày mai mới đóng vị thế không?

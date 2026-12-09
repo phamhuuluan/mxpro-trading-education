@@ -16,12 +16,14 @@ Toàn bộ việc giao dịch và quản lý lệnh/vị thế trên MXPro xoay 
 2. **Khu vực Quản lý (gồm 4 thẻ / mục chính):**
    - Bạn có thể chuyển đổi qua lại giữa các tiểu khoản ngay ở thanh trên cùng của màn hình Quản lý.
 
-| Mục trên màn hình Quản lý | Dùng để làm gì? | Người dùng thao tác được gì? |
+Ảnh lúc 21:35 ngày 08/12/2026 chụp tab **Sổ lệnh** và tab **Vị thế mở**. Tab **Chi tiết vị thế** nhìn thấy tên. Tab thứ tư bị cắt còn “Vị thế đó…”; nhãn đầy đủ là **Vị thế đóng**. Hai tab sau không được mở trong ảnh, nên cột của chúng ghi theo ứng dụng và đánh dấu *không có trong ảnh*.
+
+| Mục trên màn hình Quản lý | Đúng như ảnh / ứng dụng | Người dùng thao tác được gì? |
 |---|---|---|
-| **1. Sổ lệnh** | Theo dõi toàn bộ lệnh đã đặt (đang chờ, khớp 1 phần, khớp hết, đã hủy, từ chối, lệnh treo TP/SL). Lệnh con TP/SL được gom hiển thị ngay dưới lệnh gốc. | Lọc theo trạng thái/loại lệnh/chiều/mã hợp đồng/ngày; bấm xem chi tiết từng lần khớp; **Sửa lệnh**; **Hủy 1 lệnh**; **Hủy hàng loạt**. |
-| **2. Vị thế mở** | Theo dõi các hợp đồng đang thực sự nắm giữ, giá bình quân, giá thị trường, lãi/lỗ tạm tính và tổng vốn ký quỹ yêu cầu. | Tìm kiếm theo mã hợp đồng; **Đóng 1 vị thế**; **Đóng một phần vị thế**; **Đóng tất cả vị thế**. |
-| **3. Chi tiết vị thế** | Xem chi tiết các vị thế mở được tách theo từng ngày giao dịch (giúp phân biệt vị thế mở hôm nay và các ngày trước). | Lọc theo mã hợp đồng và khoảng ngày; bấm mở rộng từng dòng để xem ngày giao dịch. **Chỉ xem, không có nút đóng.** |
-| **4. Vị thế đã đóng** | Tra cứu lịch sử các vị thế đã tất toán: giá mở, giá đóng, ngày mở/đóng và **Lãi/Lỗ đã thực hiện**. | Lọc theo mã hợp đồng, khoảng ngày mở và khoảng ngày đóng. **Chỉ xem.** |
+| **1. Sổ lệnh** | Danh sách **thẻ**, không phải bảng cột. Mỗi thẻ: mã, nhãn `Loại/Chiều`, hiệu lực (**DAY**, **GTC**…), trạng thái, **KL** dạng đã khớp/đã đặt, **Giá** dạng giá khớp/giá đặt, **Giá dừng** nếu có, **Thời gian đặt**. | Chip trạng thái, **Bộ lọc**, **Hủy tất cả**. Sửa và hủy từng lệnh chỉ trên thẻ **Chờ khớp** hoặc **Khớp 1 phần** — *không có trong ảnh vì ba thẻ đang là Từ chối và Khớp hết*. Chạm thân thẻ mở chi tiết lệnh. |
+| **2. Vị thế mở** | Thẻ **Tổng giá trị vốn** (cộng ký quỹ yêu cầu) kèm lãi/lỗ và %. Bảng cột **Mã HĐ**, **Giá mua** (giá bình quân, kể cả Short), **Thị giá**, **KL** (**M** = Long, **B** = Short; màu chữ theo lãi/lỗ), **Lãi/Lỗ**. | **Bộ lọc**, **Đóng tất cả**, nút đóng cuối từng dòng. |
+| **3. Chi tiết vị thế** | *Không có trong ảnh.* Cùng các cột với Vị thế mở, tách theo ngày. | Lọc và xem ngày mở. **Không có nút đóng.** |
+| **4. Vị thế đóng** | *Không có trong ảnh.* Cột **Mã HĐ**, **KL**, **Giá mở**, **Giá đóng**, **Lãi/Lỗ**, kèm ngày mở và ngày đóng. | Lọc theo mã và khoảng ngày. **Chỉ xem.** |
 
 ---
 
@@ -30,19 +32,21 @@ Toàn bộ việc giao dịch và quản lý lệnh/vị thế trên MXPro xoay 
 MXPro thiết kế **chức năng Đóng vị thế riêng** ngay trên màn hình **Vị thế mở**, tách biệt hoàn toàn với màn hình Đặt lệnh thông thường.
 
 ### 2.1. Đóng một vị thế
-- **Trên tiểu khoản MXV / ACM:**
-  1. Bấm biểu tượng **Đóng** ngay trên dòng vị thế muốn đóng *(biểu tượng chỉ hiện khi khối lượng khả dụng > 0)*.
-  2. Hộp thoại xác nhận hiện lên với loại lệnh **Thị trường (MARKET)** và đóng **toàn bộ khối lượng khả dụng** của vị thế đó.
+- **Trên tiểu khoản MXV / ACM** (ảnh đang ở **ACM**):
+  1. Bấm biểu tượng đóng ở cuối dòng. Biểu tượng chỉ hiện khi còn khối lượng đóng được. Ảnh có biểu tượng này trên dòng **B6**.
+  2. Hộp **Xác nhận đóng vị thế** hiện loại **Thị trường**, hiệu lực **Trong ngày**, chiều đối ứng (Short thì Mua, Long thì Bán). Khối lượng là khối lượng còn đóng được và **không sửa** trên hộp thoại của nút này.
   3. Xác nhận và nhập mã PIN (hoặc dùng PIN đã lưu trong phiên).
 - **Trên tiểu khoản Futures:**
   - Chạm thao tác đóng trên dòng vị thế ở giao diện Futures → có thể đóng toàn bộ hoặc đóng theo khối lượng khả dụng hợp lệ → xác nhận và nhập PIN.
+- Hộp thoại đóng **không có trong ảnh**.
 
-### 2.2. Đóng nhiều vị thế cùng lúc & Đóng một phần
+### 2.2. Đóng nhiều vị thế cùng lúc và đóng một phần
 - **Trên tiểu khoản MXV / ACM:**
-  1. Bấm nút **Đóng tất cả** trên màn hình Vị thế mở.
-  2. Hộp thoại đóng hàng loạt hiện ra, liệt kê tất cả các vị thế đang có khối lượng khả dụng > 0 (đóng bằng lệnh **Thị trường — Trong ngày**).
-  3. **Nếu muốn đóng toàn bộ tất cả các mã:** Giữ nguyên khối lượng mặc định → Xác nhận & nhập PIN.
-  4. **Nếu muốn đóng một phần:** Sửa số lượng nguyên trên từng dòng (tối thiểu là `1` và tối đa bằng **khối lượng khả dụng** của mã đó) → Xác nhận & nhập PIN.
+  1. Bấm **Đóng tất cả** (chữ đỏ trên ảnh Vị thế mở).
+  2. Hộp thoại liệt kê các vị thế còn khối lượng đóng được, mặc định đóng bằng lệnh **Thị trường**, hiệu lực trong ngày.
+  3. **Đóng hết các dòng trong hộp thoại:** giữ nguyên số lượng → xác nhận và nhập PIN.
+  4. **Đóng một phần:** sửa số nguyên trên dòng, từ `1` đến khối lượng còn đóng được → xác nhận và nhập PIN. Ảnh không có nút riêng tên “Đóng một phần”.
+- Hộp thoại này **không có trong ảnh**.
 - **Trên tiểu khoản Futures:**
   - Khi bấm **Đóng tất cả**, hệ thống luôn gửi yêu cầu **đóng toàn bộ** các vị thế được chọn. Nếu bạn muốn **đóng một phần** trên tiểu khoản Futures, hãy thực hiện thao tác đóng trực tiếp trên từng dòng vị thế thay vì dùng nút Đóng tất cả.
 - **Khi đóng nhiều vị thế có mã thành công, mã thất bại:** MXPro hiển thị một bảng tổng hợp kết quả ghi rõ danh sách mã đã đóng thành công và danh sách mã thất bại kèm lý do tiếng Việt/tiếng Anh để bạn xử lý tiếp các mã chưa đóng được.

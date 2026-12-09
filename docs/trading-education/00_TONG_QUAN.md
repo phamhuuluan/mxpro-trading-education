@@ -1,6 +1,8 @@
 # 00. TỔNG QUAN GIÁO TRÌNH ORDERS & POSITIONS – MXPRO
 
-> **Lưu ý quan trọng:** Đây là giáo trình tự học và đào tạo nghiệp vụ về **Sổ lệnh (Orders)** và **Quản lý vị thế (Positions)** trên ứng dụng MXPro. Tài liệu chỉ phục vụ mục đích học tập, **không phải** khuyến nghị mua/bán hay hướng dẫn đặt lệnh trên tài khoản thật. Mọi con số về giá và khối lượng trong bài đều là số liệu giả định để minh họa.
+> **Lưu ý quan trọng:** Đây là giáo trình tự học và đào tạo nghiệp vụ về **Sổ lệnh (Orders)** và **Quản lý vị thế (Positions)** trên ứng dụng MXPro. Tài liệu chỉ phục vụ mục đích học tập, **không phải** khuyến nghị mua/bán hay hướng dẫn đặt lệnh trên tài khoản thật.
+>
+> **Chuẩn giao diện:** Chương 02, 03 và 04 lấy ảnh chụp thật lúc **21:35 ngày 08/12/2026**, tiểu khoản **ACM**, mã **PL1NYF27**. Con số trên các ảnh đó là số đang hiện trên màn hình để tập đọc. Các ví dụ có mốc giá 100, 105, 106 là ví dụ học, không nằm trên ảnh. Chỗ ảnh không chứng minh được ghi `[CẦN XÁC MINH]`.
 
 ---
 
@@ -57,9 +59,9 @@ flowchart LR
 |---|---|---:|---|
 | 00 | `00_TONG_QUAN.md` *(đang đọc)* | 10 phút | Bức tranh toàn cảnh và 4 chân lý cốt lõi. |
 | 01 | `01_KIEN_THUC_TRADING.md` | 25 phút | Trading từ con số 0: Buy/Sell, Long/Short/Flat, Order/Fill/Position, Margin, P&L. |
-| 02 | `02_SO_LENH_ORDERS.md` | 30 phút | Sổ lệnh, 4 loại lệnh MXPro hỗ trợ kèm ví dụ giá, sửa/hủy lệnh và các trạng thái lệnh. |
-| 03 | `03_QUAN_LY_VI_THE.md` | 30 phút | Vòng đời vị thế, khối lượng, giá bình quân, lãi/lỗ tạm tính & thực hiện, ký quỹ và đóng vị thế. |
-| 04 | `04_MOI_QUAN_HE_ORDERS_POSITIONS.md` | 25 phút | **Trọng tâm:** Mối quan hệ Orders → Fills → Positions qua ví dụ 7 bước xuyên suốt. |
+| 02 | `02_SO_LENH_ORDERS.md` | 30 phút | Sổ lệnh dạng thẻ trên ảnh thật: KL đã khớp/đã đặt, cách đọc dòng Giá, Giá dừng, trạng thái và nút Hủy tất cả. |
+| 03 | `03_QUAN_LY_VI_THE.md` | 30 phút | Bảng Vị thế mở trên ảnh thật: Giá mua, Thị giá, chữ M/B, màu theo lãi/lỗ, Tổng giá trị vốn và đóng vị thế. |
+| 04 | `04_MOI_QUAN_HE_ORDERS_POSITIONS.md` | 25 phút | **Trọng tâm:** Đọc hai ảnh cạnh nhau, rồi chuỗi Orders → Fills → Positions. |
 | 05 | `05_MXPRO_THUC_TE.md` | 20 phút | Bản đồ toàn bộ màn hình, thao tác, điểm khác biệt giữa MXV/ACM và Futures, tính năng có và không có trên MXPro. |
 | 06 | `06_TINH_HUONG_THUC_TE.md` | 30 phút | 16 tình huống nghiệp vụ thực tế có bảng trước – sau thao tác. |
 | 07 | `07_TRANG_THAI_VA_THUAT_NGU.md` | 15 phút | Bảng giải thích 11 trạng thái lệnh, 4 mức rủi ro tài khoản và từ điển Anh – Việt. |

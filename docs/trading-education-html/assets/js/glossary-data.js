@@ -38,12 +38,12 @@ window.MXPRO_GLOSSARY = {
     {
       "en": "Average Price",
       "vi": "Giá bình quân",
-      "desc": "Giá vốn trung bình gia quyền của các lần khớp tạo nên vị thế."
+      "desc": "Giá vốn gia quyền của vị thế. Trên tab Vị thế mở, nhãn cột là Giá mua."
     },
     {
       "en": "Market Price",
       "vi": "Giá thị trường",
-      "desc": "Mức giá giao dịch hiện tại dùng để định giá vị thế đang mở."
+      "desc": "Cột Thị giá trên Vị thế mở. Màu cột này so với giá mở cửa."
     },
     {
       "en": "Unrealized P&L / OTE",
@@ -115,21 +115,21 @@ window.MXPRO_GLOSSARY = {
     {
       "name": "Chờ gửi",
       "meaning": "Lệnh mới tạo trên hệ thống",
-      "guide": "Ứng dụng đã nhận yêu cầu và đang chuẩn bị chuyển ra sàn. Chưa có vị thế.",
+      "guide": "Ứng dụng đã nhận yêu cầu và đang chuẩn bị chuyển ra sàn. Lệnh này chưa đổi vị thế.",
       "next": "Chuyển sang Đã gửi → Chờ khớp, hoặc bị Từ chối.",
       "confuse": "Dễ nhầm với Chờ khớp (Chờ gửi chưa lên sàn nên chưa hủy/sửa được)."
     },
     {
       "name": "Đã gửi",
       "meaning": "Lệnh đã chuyển đi sang sàn",
-      "guide": "Đang đợi sàn xác nhận tiếp nhận. Chưa có vị thế.",
+      "guide": "Đang đợi sàn xác nhận tiếp nhận. Lệnh này chưa đổi vị thế.",
       "next": "Chuyển sang Chờ khớp, Khớp hết (nếu lệnh Thị trường), hoặc Từ chối.",
       "confuse": "Dễ nhầm với Chờ khớp."
     },
     {
       "name": "Chờ khớp",
       "meaning": "Đã lên sàn, đang chờ đối ứng",
-      "guide": "Lệnh hợp lệ và đang nằm trong hàng đợi (đã khớp 0). Chưa có vị thế. Có thể Sửa hoặc Hủy.",
+      "guide": "Lệnh hợp lệ, KL dạng 0/n. Lệnh này chưa đổi vị thế. Có thể Sửa hoặc Hủy.",
       "next": "Khớp 1 phần, Khớp hết, Đã sửa, hoặc Đã huỷ (nếu bạn hủy / hết hạn).",
       "confuse": "Dễ nhầm rằng \"đặt xong là đã có vị thế\"."
     },

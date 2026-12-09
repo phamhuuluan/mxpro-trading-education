@@ -1,7 +1,10 @@
 # 06. 16 TÌNH HUỐNG NGHIỆP VỤ THỰC TẾ TRÊN MXPRO
 
-> Chương này mô phỏng **16 tình huống thực tế** hay gặp nhất khi giao dịch trên MXPro. Mỗi tình huống đều có **Bảng trước – sau thao tác** và cấu trúc 6 bước để bạn hình dung trọn vẹn mọi thay đổi trên cả Sổ lệnh lẫn Vị thế.
-> *Lưu ý: Giá và khối lượng trong các tình huống là số liệu giả định để minh họa nghiệp vụ.*
+> Chương này mô phỏng **16 tình huống** hay gặp khi giao dịch trên MXPro. Mỗi tình huống có bảng trước – sau và 6 bước, để thấy Sổ lệnh và Vị thế mở đổi cùng lúc.
+>
+> Số trong 16 tình huống là **ví dụ học** (mốc 100, 105…). Muốn đọc đúng giao diện, dùng ảnh ở chương 02 và 03: tiểu khoản **ACM**, mã **PL1NYF27**, lúc **21:35 ngày 08/12/2026**.
+>
+> Khi một tình huống ghi **M4** hoặc **B3**, đó là chữ trên cột **KL**. Màu chữ KL trên bảng đi theo lãi/lỗ, không đi theo chữ M hay B. Tab lịch sử tất toán trên ứng dụng tên **Vị thế đóng**.
 
 ---
 
@@ -15,7 +18,7 @@
 1. **Bối cảnh ban đầu:** Tài khoản đang **Flat (0)** với hợp đồng X, đủ tiền ký quỹ.
 2. **Người dùng thao tác gì?** Vào màn hình Đặt lệnh, chọn hợp đồng X, chọn loại lệnh **Thị trường (MARKET)**, nhập khối lượng `2`, bấm **MUA**, xác nhận và nhập mã PIN.
 3. **Điều gì xảy ra với lệnh?** Hệ thống tiếp nhận và khớp ngay đủ 2/2 hợp đồng → trạng thái chuyển thành **Khớp hết**.
-4. **Điều gì xảy ra với vị thế?** Xuất hiện dòng vị thế **Long 2** (ký hiệu `M2` màu xanh), khối lượng khả dụng để đóng = `2`, bắt đầu chạy Lãi/Lỗ tạm tính theo giá thị trường.
+4. **Điều gì xảy ra với vị thế?** Xuất hiện dòng **M2** (Long 2). Màu chữ **M2** theo lãi/lỗ tạm tính, không cố định là xanh chỉ vì là Long. Khối lượng đóng được = `2` nếu chưa có lệnh chờ giữ hàng.
 5. **Kết quả cuối cùng:** Đã mở xong Long 2, không còn lệnh chờ.
 6. **Bài học cần ghi nhớ:** Lệnh Thị trường khớp rất nhanh nhưng giá khớp thực tế có thể hơi khác giá nhìn thấy lúc bấm nút nếu thị trường đang biến động mạnh.
 
@@ -31,7 +34,7 @@
 1. **Bối cảnh ban đầu:** Tài khoản đang **Flat (0)**, giá thị trường đang là 103.
 2. **Người dùng thao tác gì?** Đặt lệnh **Bán Giới hạn (LIMIT)** 3 hợp đồng ở giá `105` → xác nhận & nhập PIN.
 3. **Điều gì xảy ra với lệnh?** Ban đầu lệnh nằm ở trạng thái **Chờ khớp** (vì giá mới 103). Khi thị trường tăng lên 105 và khớp đủ 3 hợp đồng, lệnh chuyển thành **Khớp hết**.
-4. **Điều gì xảy ra với vị thế?** Trước lúc khớp vị thế vẫn là Flat; ngay khi khớp đủ 3, vị thế trở thành **Short 3** (`B3` màu đỏ).
+4. **Điều gì xảy ra với vị thế?** Trước lúc khớp, tab Vị thế mở vẫn không có dòng. Khi khớp đủ 3, xuất hiện **B3** (Short 3). Cột **Giá mua** hiện giá bình quân 105 dù chiều là Short.
 5. **Kết quả cuối cùng:** Tài khoản đang giữ Short 3 (có lợi khi giá giảm xuống dưới 105, bất lợi khi giá tăng lên trên 105).
 6. **Bài học cần ghi nhớ:** Khi đang Flat, lệnh Bán tạo ra vị thế **Short** dựa trên tiền ký quỹ — bạn không cần có hàng vật chất sẵn mới bán được.
 

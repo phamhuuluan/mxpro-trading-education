@@ -1,6 +1,25 @@
 # 07. BẢNG TRẠNG THÁI THỰC TẾ MXPRO & TỪ ĐIỂN THUẬT NGỮ
 
-> Chương này là cẩm nang tra cứu nhanh bằng **ngôn ngữ người sử dụng**: giải thích toàn bộ 11 trạng thái lệnh thực tế trên MXPro, 4 mức trạng thái rủi ro tài khoản, 5 loại hiệu lực lệnh và từ điển thuật ngữ Trading Anh – Việt.
+> Chương này là cẩm nang tra cứu nhanh: 11 trạng thái lệnh, cách đọc ký hiệu trên ảnh Sổ lệnh và Vị thế mở, 4 mức rủi ro tài khoản, 5 hiệu lực lệnh và từ điển Anh – Việt.
+
+---
+
+## 0. Ký hiệu đúng trên ảnh MXPro
+
+| Nhìn trên màn hình | Đọc là |
+|---|---|
+| Thẻ Sổ lệnh, **KL 0/1** hoặc **1/1** | Đã khớp / đã đặt. |
+| Dòng **Giá** `1,342 / 1,342` | Vế trái là giá đã khớp, vế phải là giá đã đặt. |
+| Dòng **Giá** `- / Giá thị trường` kèm **Giá dừng** | Lệnh Dừng chưa có giá khớp. Giá dừng là mức kích hoạt, không phải giá khớp. |
+| Nhãn **Dừng/Mua**, **Giới hạn/Bán** | Loại lệnh và chiều lệnh. Chiều Mua/Bán chưa phải Long/Short. |
+| **GTC**, **DAY** | Mã hiệu lực hiện trên thẻ, không hiện câu tiếng Việt. |
+| Cột **Giá mua** trên Vị thế mở | Giá bình quân vị thế, kể cả khi KL là **B** (Short). |
+| **KL B6** | Short 6 hợp đồng. **KL M3** là Long 3. |
+| **B6** màu xanh, **Lãi/Lỗ** màu xanh | Đang lãi. Màu cột KL đi theo lãi/lỗ. |
+| **Thị giá** màu đỏ | Giá thị trường thấp hơn giá mở cửa. Không đồng nghĩa vị thế đang lỗ. |
+| **Tổng giá trị vốn** | Cộng ký quỹ yêu cầu của các vị thế đang mở. |
+| **Hủy tất cả** | Ở tab Sổ lệnh. Chỉ tác động phần lệnh còn chờ. |
+| **Đóng tất cả** | Ở tab Vị thế mở. Đóng vị thế, không hủy lệnh chờ. |
 
 ---
 
@@ -8,9 +27,9 @@
 
 | Tên trạng thái trên MXPro | Ý nghĩa dễ hiểu | Người dùng nên hiểu thế nào? | Có thể xảy ra điều gì tiếp theo? | Dễ nhầm với trạng thái nào? |
 |---|---|---|---|---|
-| **Chờ gửi** | Lệnh mới tạo trên hệ thống | Ứng dụng đã nhận yêu cầu và đang chuẩn bị chuyển ra sàn. Chưa có vị thế. | Chuyển sang **Đã gửi** → **Chờ khớp**, hoặc bị **Từ chối**. | Dễ nhầm với **Chờ khớp** (Chờ gửi chưa lên sàn nên chưa hủy/sửa được). |
-| **Đã gửi** | Lệnh đã chuyển đi sang sàn | Đang đợi sàn xác nhận tiếp nhận. Chưa có vị thế. | Chuyển sang **Chờ khớp**, **Khớp hết** (nếu lệnh Thị trường), hoặc **Từ chối**. | Dễ nhầm với **Chờ khớp**. |
-| **Chờ khớp** | Đã lên sàn, đang chờ đối ứng | Lệnh hợp lệ và đang nằm trong hàng đợi (đã khớp `0`). Chưa có vị thế. **Có thể Sửa hoặc Hủy.** | Khớp 1 phần, Khớp hết, Đã sửa, hoặc Đã huỷ (nếu bạn hủy / hết hạn). | Dễ nhầm rằng "đặt xong là đã có vị thế". |
+| **Chờ gửi** | Lệnh mới tạo trên hệ thống | Ứng dụng đã nhận yêu cầu và đang chuẩn bị chuyển ra sàn. Lệnh này chưa đổi vị thế. | Chuyển sang **Đã gửi** → **Chờ khớp**, hoặc bị **Từ chối**. | Dễ nhầm với **Chờ khớp** (Chờ gửi chưa lên sàn nên chưa hủy/sửa được). |
+| **Đã gửi** | Lệnh đã chuyển đi sang sàn | Đang đợi sàn xác nhận tiếp nhận. Lệnh này chưa đổi vị thế. | Chuyển sang **Chờ khớp**, **Khớp hết** (nếu lệnh Thị trường), hoặc **Từ chối**. | Dễ nhầm với **Chờ khớp**. |
+| **Chờ khớp** | Đã lên sàn, đang chờ đối ứng | Lệnh hợp lệ, KL dạng **0/n**. Lệnh này chưa đổi vị thế. **Có thể Sửa hoặc Hủy.** | Khớp 1 phần, Khớp hết, Đã sửa, hoặc Đã huỷ (nếu bạn hủy / hết hạn). | Dễ nhầm rằng "đặt xong là đã có vị thế". |
 | **Khớp 1 phần** | Đã khớp một phần khối lượng | **Vị thế đã hình thành / thay đổi theo phần đã khớp!** Phần dư vẫn đang chờ. Có thể Hủy phần dư *(Sửa tùy quy định, tiểu khoản ACM không sửa được)*. | Khớp tiếp đến **Khớp hết**, hoặc chuyển **Đã huỷ** nếu bạn hủy phần còn lại. | Dễ nhầm với **Chờ khớp** (nghĩ rằng chưa có vị thế). |
 | **Khớp hết** | Đã khớp 100% khối lượng đặt | Toàn bộ lệnh đã thực hiện xong và phản ánh vào vị thế. **Không thể sửa hay hủy.** | Kết thúc vòng đời lệnh. Người dùng theo dõi tiếp ở màn hình **Vị thế mở**. | Dễ nhầm rằng "lệnh đóng Khớp hết = chắc chắn đã Flat" (nếu chỉ đóng 1 phần thì vị thế vẫn còn!). |
 | **Chờ hủy** | Đã gửi yêu cầu hủy, đang đợi sàn xác nhận | Bạn đã bấm Hủy nhưng sàn chưa trả xác nhận hủy xong. | Chuyển sang **Đã huỷ**; hoặc nếu lệnh kịp khớp ngay trong tích tắc đó thì có thể quay lại **Khớp 1 phần** / **Khớp hết**. | Dễ nhầm với **Đã huỷ** (chủ quan tưởng hủy chắc rồi). |
@@ -60,8 +79,8 @@ Trong mục **Tài sản**, hệ thống đánh giá sức khỏe ký quỹ củ
 | **Short** | Vị thế Bán | Nắm giữ chiều bán; có lợi khi giá giảm, bất lợi khi giá tăng. |
 | **Flat** | Không có vị thế | Khối lượng vị thế ròng bằng 0 (nhưng vẫn cần kiểm tra xem có còn lệnh chờ không). |
 | **Partial Fill** | Khớp một phần | Lệnh mới khớp một phần khối lượng đặt, phần dư tiếp tục chờ. |
-| **Average Price** | Giá bình quân | Giá vốn trung bình gia quyền của các lần khớp tạo nên vị thế. |
-| **Market Price** | Giá thị trường | Mức giá giao dịch hiện tại dùng để định giá vị thế đang mở. |
+| **Average Price** | Giá bình quân | Giá vốn gia quyền của vị thế. Trên tab Vị thế mở, nhãn cột là **Giá mua**. |
+| **Market Price** | Giá thị trường | Cột **Thị giá** trên Vị thế mở. Màu cột này so với giá mở cửa. |
 | **Unrealized P&L / OTE** | Lãi/Lỗ tạm tính (chưa thực hiện) | Lãi/lỗ ước tính trên giấy của vị thế đang mở, nhảy liên tục theo giá. |
 | **Realized P&L** | Lãi/Lỗ đã thực hiện | Lãi/lỗ đã chốt sổ sau khi đóng một phần hoặc toàn bộ vị thế. |
 | **Margin** | Ký quỹ | Khoản tiền bảo đảm nghĩa vụ hợp đồng phái sinh (không phải mức lỗ tối đa). |

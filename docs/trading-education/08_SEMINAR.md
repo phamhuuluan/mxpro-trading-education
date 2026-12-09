@@ -31,7 +31,8 @@
 
 - **Nội dung chính:** Quy trình đặt lệnh (chọn hợp đồng → nhập lệnh → ứng dụng kiểm tra hợp lệ & cảnh báo → xác nhận + PIN → lên sàn chờ khớp); 4 loại lệnh MXPro hỗ trợ (`MARKET`, `LIMIT`, `STOP`, `STOP-LIMIT`) kèm ví dụ giá tại mốc 100; các trạng thái lệnh chính; quy tắc sửa & hủy lệnh.
 - **Lời dẫn gợi ý:**
-  > *"Trên MXPro, hệ thống hỗ trợ đúng **4 loại lệnh**, mình lấy mốc giá thị trường đang là **100** để mọi người dễ nhớ:"*
+  > *"Mình chiếu ảnh Sổ lệnh thật. Mỗi lệnh là một thẻ, không phải một hàng bảng. Thẻ đầu **Dừng/Mua**, **GTC**, **Từ chối**, KL **0/1**, Giá **- / Giá thị trường**, Giá dừng **1,343.5**: lệnh này khớp 0 hợp đồng, không đụng tới vị thế. Hai thẻ sau **Khớp hết** KL **1/1**. Dòng Giá đọc vế trái là giá khớp, vế phải là giá đặt: **1,342 / 1,342** và **1,343.6 / 1,343.6**."*
+  > *"Trên MXPro có đúng **4 loại lệnh**. Mốc giá **100** dưới đây chỉ để nhớ cơ chế, không phải số trên ảnh:"*
   > - *"**Thị trường (MARKET):** Khớp ngay lập tức theo giá tốt nhất đang có. Ưu điểm là nhanh, nhược điểm là có thể bị trượt giá."*
   > - *"**Giới hạn (LIMIT):** Chọn đúng mức giá mình muốn, ví dụ đặt Mua ở 97. Ưu điểm là kiểm soát được giá, nhược điểm là giá không về 97 thì lệnh nằm chờ mãi không khớp."*
   > - *"**Dừng (STOP):** Lệnh ngủ chờ, chạm giá dừng mới thức dậy khớp theo thị trường. Ví dụ đang Long 100 thì đặt Bán STOP ở 96 để cắt lỗ — nhưng khi giá rơi nhanh vẫn có thể trượt xuống 95 mới khớp."*
@@ -43,10 +44,11 @@
 
 ### 4. Quản lý vị thế — Positions (10 phút)
 
-- **Nội dung chính:** Vòng đời vị thế; cách đọc màu xanh `M` (Long) và đỏ `B` (Short); phân biệt **Tổng khối lượng vị thế** vs. **Khối lượng khả dụng để đóng**; Giá bình quân; Lãi/Lỗ tạm tính vs. Đã thực hiện; và cách đóng toàn bộ vs. đóng một phần.
+- **Nội dung chính:** Vòng đời vị thế; đọc ảnh Vị thế mở (cột **Giá mua** là giá bình quân, chữ **M/B** là chiều, màu KL theo lãi/lỗ); khối lượng đóng được; lãi/lỗ tạm tính và đã thực hiện; đóng cả dòng và đóng một phần qua **Đóng tất cả**.
 - **Lời dẫn gợi ý:**
-  > *"Nhìn vào màn hình **Vị thế mở**, mọi người để ý hai con số cực kỳ quan trọng: **Tổng khối lượng vị thế** và **Khối lượng khả dụng để đóng**. Ví dụ bạn đang giữ Long 5, nhưng bạn đã đặt sẵn một lệnh Bán Giới hạn 2 đang chờ trên Sổ lệnh, thì khả dụng để đóng ngay chỉ còn 3 thôi. Nếu toàn bộ 5 hợp đồng bị khóa bởi lệnh chờ, nút Đóng trên màn hình Vị thế mở sẽ ẩn đi — lúc đó bạn chỉ cần sang Sổ lệnh hủy lệnh chờ là nút Đóng hiện lại ngay!"*
-  > *"Còn về **Giá bình quân**: Nếu bạn mua 4 hợp đồng giá 100 và mua thêm 6 hợp đồng giá 110, giá bình quân không phải 105 mà là **106** vì số lượng ở giá 110 nhiều hơn."*
+  > *"Mở ảnh Vị thế mở. Dòng **PL1NYF27** ghi **Giá mua 1,343.5**, **Thị giá 1,342.1** màu đỏ, **KL B6** màu xanh, **Lãi/Lỗ 1,129,180** màu xanh. Chữ **B** là Short 6 hợp đồng. Màu xanh là đang lãi. Thị giá màu đỏ vì giá đang dưới giá mở cửa, không phải vì đang lỗ. Cột tên **Giá mua** nhưng với Short thì đó là giá bình quân, không phải là giá mình đã mua."*
+  > *"Khối lượng trên cột KL là vị thế ròng. Phần đang nằm trong lệnh chờ không hiện thành cột riêng. Khi phần đóng được về 0, nút đóng cuối dòng biến mất. Sang Sổ lệnh hủy lệnh chờ thì nút đóng hiện lại."*
+  > *"Nếu mua 4 hợp đồng giá 100 rồi mua thêm 6 hợp đồng giá 110, giá bình quân trên cột **Giá mua** là **106**, không phải 105, vì bên 110 nhiều hợp đồng hơn."*
   > *"Và nhớ phân biệt **Đóng toàn bộ** với **Đóng một phần**: Đang Long 5 mà bạn đóng 2 thì vẫn còn **Long 3** đang chạy lãi/lỗ chứ chưa phải hết rủi ro đâu nhé."*
 - **Câu chuyển tiếp:** *"Bây giờ mình ghép cả hai phần Orders và Positions lại với nhau qua một ví dụ 7 bước — đây là phần 'đắt giá' nhất buổi hôm nay."*
 
@@ -69,7 +71,7 @@
 
 ### 6. Thực tế trên MXPro & Tình huống minh họa (9 phút)
 
-- **Nội dung chính:** Giới thiệu 4 mục trong màn hình Quản lý (**Sổ lệnh**, **Vị thế mở**, **Chi tiết vị thế**, **Vị thế đã đóng**); nhấn mạnh lợi ích của **chức năng Đóng vị thế riêng** trên MXPro (tự xác định chiều đối ứng, khóa trần bằng khối lượng khả dụng); phân biệt nhanh **MXV/ACM** vs. **Futures**; và chốt rõ những tính năng MXPro **chưa có** (không có Trailing Stop, không có OCO độc lập, không có đảo chiều nhanh, không tự chỉnh đòn bẩy, chỉ gắn TP/SL khi tạo lệnh mới).
+- **Nội dung chính:** Bốn tab trên ảnh Quản lý: **Sổ lệnh**, **Vị thế mở**, **Chi tiết vị thế**, **Vị thế đóng** (ảnh cắt còn “Vị thế đó…”). Nhấn đóng vị thế riêng: hệ thống chọn chiều đối ứng và không cho vượt khối lượng còn đóng được. Nút đóng từng dòng không sửa số lượng; đóng một phần trên ACM làm trong **Đóng tất cả**. Chốt các thứ MXPro không có: Trailing Stop, OCO độc lập, đảo chiều nhanh, tự chỉnh đòn bẩy, gắn TP/SL lên vị thế đang mở sẵn.
 - **3 tình huống minh họa nhanh:**
   1. **Đã Flat nhưng quên hủy lệnh chờ:** Vừa đóng xong Long 1 thấy Vị thế mở trống nên tắt app, tối giá chạm lệnh Mua Giới hạn cũ → tự mở lại Long 1 ngoài ý muốn.
   2. **Đóng tất cả nhiều vị thế:** Có mã đóng xong, có mã ngoài giờ giao dịch nên thất bại → phải đọc kỹ bảng kết quả xem mã nào còn mở.
@@ -108,7 +110,7 @@
 - **Trả lời ngắn:** Do hai màn hình cập nhật theo hai nhịp khác nhau; khi mạng yếu có thể trễ vài giây. Bạn chỉ cần **kéo làm mới màn hình** để kiểm tra lại, tuyệt đối không bấm đóng liên tục gây trùng lệnh.
 
 ### 7. Làm sao chắc chắn 100% mình đã đóng hết vị thế?
-- **Trả lời ngắn:** Kiểm tra đủ **3 nơi**: (1) **Vị thế mở** không còn dòng hợp đồng đó; (2) **Sổ lệnh** không còn lệnh Chờ khớp / Khớp 1 phần / Lệnh treo nào; (3) **Vị thế đã đóng** đã ghi nhận đúng khối lượng tất toán.
+- **Trả lời ngắn:** Kiểm tra đủ **3 nơi**: (1) **Vị thế mở** không còn dòng hợp đồng đó; (2) **Sổ lệnh** không còn lệnh Chờ khớp / Khớp 1 phần / Lệnh treo nào; (3) tab **Vị thế đóng** đã ghi nhận đúng khối lượng tất toán.
 
 ### 8. Giá bình quân thay đổi khi nào?
 - **Trả lời ngắn:** Khi bạn **mở thêm khối lượng cùng chiều** ở các mức giá khớp khác nhau (tính theo bình quân gia quyền). Còn khi đóng một phần vị thế, giá bình quân phần còn lại giữ nguyên hay đổi phụ thuộc quy tắc hạch toán phía hệ thống máy chủ *(chưa xác minh được từ ứng dụng MXPro)*.

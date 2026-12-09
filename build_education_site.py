@@ -12,15 +12,18 @@ from __future__ import annotations
 import html
 import json
 import re
+import shutil
 import unicodedata
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent
 MD_DIR = ROOT / "docs" / "trading-education"
+IMG_SRC_DIR = MD_DIR / "images"
 OUT_DIR = ROOT / "docs" / "trading-education-html"
 CHAPTERS_OUT_DIR = OUT_DIR / "chapters"
 JS_OUT_DIR = OUT_DIR / "assets" / "js"
+IMG_OUT_DIR = OUT_DIR / "assets" / "images"
 
 CHAPTERS = [
     {
@@ -45,7 +48,7 @@ CHAPTERS = [
         "num": "02",
         "short_title": "Sổ lệnh (Orders)",
         "time": "30 phút",
-        "desc": "Quy trình đặt lệnh, 4 loại lệnh MXPro kèm ví dụ giá, Sửa/Hủy lệnh và 11 trạng thái lệnh.",
+        "desc": "Sổ lệnh dạng thẻ trên ảnh thật: chip lọc, KL đã khớp/đã đặt, dòng Giá, Giá dừng, trạng thái và 4 loại lệnh.",
     },
     {
         "file": "03_QUAN_LY_VI_THE.md",
@@ -53,7 +56,7 @@ CHAPTERS = [
         "num": "03",
         "short_title": "Quản lý vị thế (Positions)",
         "time": "30 phút",
-        "desc": "Vòng đời vị thế, 6 thông số cốt lõi, khối lượng khả dụng, giá bình quân, P&L và đóng vị thế.",
+        "desc": "Bảng Vị thế mở trên ảnh thật: Giá mua, Thị giá, chữ M/B, màu theo lãi/lỗ, Tổng giá trị vốn và đóng vị thế.",
     },
     {
         "file": "04_MOI_QUAN_HE_ORDERS_POSITIONS.md",
@@ -61,7 +64,7 @@ CHAPTERS = [
         "num": "04",
         "short_title": "Orders – Fills – Positions",
         "time": "25 phút",
-        "desc": "Trọng tâm giáo trình: sơ đồ dòng chảy Orders → Fills → Positions và ví dụ 7 bước xuyên suốt.",
+        "desc": "Trọng tâm giáo trình: đọc hai ảnh thật cạnh nhau, dòng chảy Orders → Fills → Positions và ví dụ 7 bước.",
     },
     {
         "file": "05_MXPRO_THUC_TE.md",
@@ -228,6 +231,8 @@ def render_inline(text: str) -> str:
     # Inline code `...`
     def repl_code(m: re.Match[str]) -> str:
         code_text = m.group(1)
+        if code_text == "[CẦN XÁC MINH]":
+            return hold('<span class="info-badge info-badge-c">Cần xác minh</span>')
         if re.fullmatch(r"M\d+", code_text):
             return hold(f'<span class="status-pill pill-long">{html.escape(code_text)}</span>')
         if re.fullmatch(r"B\d+", code_text):
@@ -394,28 +399,28 @@ def render_flow_explorer_widget() -> str:
             "num": "Bước 4",
             "name": "Vị thế mở",
             "title": "4. Hình thành Vị thế (Position)",
-            "action": "Kiểm tra hợp đồng thực sự đang nắm giữ tại màn hình Vị thế mở trên MXPro.",
+            "action": "Kiểm tra hợp đồng thực sự đang nắm giữ tại tab Vị thế mở trên MXPro.",
             "orders": "Lệnh khớp hết đã xong; nếu lệnh chỉ khớp 1 phần thì phần dư vẫn đang chờ trên Sổ lệnh.",
-            "positions": "Hiển thị Long (xanh lá, chữ M) hoặc Short (đỏ, chữ B) kèm Giá bình quân.",
+            "positions": "Hiển thị cột KL gồm chữ M (Long) hoặc B (Short) + số hợp đồng, màu chữ đi theo Lãi/Lỗ, kèm cột Giá mua (giá bình quân).",
             "takeaway": "Hủy lệnh đang Khớp 1 phần chỉ hủy phần chưa khớp — không bao giờ làm mất vị thế đã hình thành.",
         },
         {
             "num": "Bước 5",
             "name": "Quản lý Vị thế",
             "title": "5. Theo dõi Lãi/Lỗ, Ký quỹ & Khối lượng khả dụng",
-            "action": "Theo dõi Giá thị trường, Lãi/Lỗ tạm tính (Unrealized P&L), Ký quỹ và 4 mức rủi ro tài khoản.",
-            "orders": "Các lệnh chờ đối ứng (nếu có) sẽ khóa tương ứng Khối lượng khả dụng để đóng.",
-            "positions": "Lãi/Lỗ tạm tính nhảy liên tục theo giá thị trường (chưa phải tiền đã chốt sổ).",
+            "action": "Theo dõi Thị giá, Lãi/Lỗ tạm tính (Unrealized P&L), Tổng giá trị vốn (ký quỹ yêu cầu) và 4 mức rủi ro tài khoản.",
+            "orders": "Các lệnh chờ đối ứng (nếu có) sẽ khóa tương ứng khối lượng đóng được.",
+            "positions": "Lãi/Lỗ tạm tính nhảy liên tục theo Thị giá (chưa phải tiền đã chốt sổ).",
             "takeaway": "Ký quỹ KHÔNG PHẢI là mức lỗ tối đa. Lãi tạm tính chưa phải tiền đã bỏ túi.",
         },
         {
             "num": "Bước 6",
             "name": "Đóng Vị thế",
             "title": "6. Đóng Vị thế & Xác nhận Flat hoàn toàn",
-            "action": "Thực hiện giao dịch đối ứng (đóng toàn bộ hoặc đóng một phần) qua nút Đóng trên Vị thế mở.",
+            "action": "Thực hiện giao dịch đối ứng (đóng 1 dòng hoặc Đóng tất cả / sửa số lượng đóng một phần) trên Vị thế mở.",
             "orders": "Kiểm tra Sổ lệnh đảm bảo không còn lệnh Chờ khớp, Khớp 1 phần hay lệnh treo TP/SL.",
-            "positions": "Vị thế về Flat (0) khi đóng hết; Lãi/Lỗ thực hiện (Realized P&L) ghi nhận ở Vị thế đã đóng.",
-            "takeaway": "Flat ≠ Hết lệnh chờ! Luôn kiểm tra đủ 3 chỗ: Vị thế mở = 0, Sổ lệnh sạch lệnh chờ, và Vị thế đã đóng.",
+            "positions": "Hết dòng vị thế khi đóng hết (Flat); Lãi/Lỗ đã thực hiện (Realized P&L) ghi nhận ở tab Vị thế đóng.",
+            "takeaway": "Flat ≠ Hết lệnh chờ! Luôn kiểm tra đủ 3 chỗ: Vị thế mở = 0, Sổ lệnh sạch lệnh chờ, và tab Vị thế đóng.",
         },
     ]
 
@@ -736,11 +741,103 @@ def get_ch04_seven_step_stepper() -> str:
             "pos_pill_cls": "pill-neutral",
             "pos_qty": "0",
             "avg_price": "—",
-            "pos_desc": "Vị thế giảm 5 − 5 = 0 (Flat). Vị thế đã đóng ghi nhận đủ tổng 7 hợp đồng tất toán.",
+            "pos_desc": "Vị thế giảm 5 − 5 = 0 (Flat). Tab Vị thế đóng ghi nhận đủ tổng 7 hợp đồng tất toán.",
             "note": "<strong>Hoàn tất an toàn:</strong> Đã hủy lệnh chờ trước khi đóng nốt 5 hợp đồng → tránh đặt vượt khối lượng (3 + 5 = 8 > 5) gây mở ngược Short 3!",
         },
     ]
-    return render_trade_stepper_widget("Mô phỏng tương tác 7 bước: Từ Flat → Long 7 → Đóng sạch về Flat", steps)
+    return render_trade_stepper_widget("Mô phỏng tương tác 7 bước: Từ Flat → M7 → Đóng sạch về Flat", steps)
+
+
+IMAGE_ANNOTATIONS: dict[str, list[dict[str, str]]] = {
+    "so-lenh.png": [
+        {"num": "1", "top": "7%", "left": "70%", "label": "① Thanh trên: 21:35, tiểu khoản ACM, chuông 99+"},
+        {"num": "2", "top": "14.5%", "left": "91%", "label": "② Thanh tab Quản lý: Sổ lệnh đang chọn"},
+        {"num": "3", "top": "20%", "left": "91%", "label": "③ Dãy chip trạng thái (cuộn ngang)"},
+        {"num": "4", "top": "25%", "left": "50%", "label": "④ Hàng thao tác: Bộ lọc & Hủy tất cả"},
+        {"num": "5", "top": "43%", "left": "91%", "label": "⑤ Danh sách thẻ lệnh (3 thẻ PL1NYF27)"},
+        {"num": "6", "top": "90%", "left": "91%", "label": "⑥ Thanh điều hướng dưới: Quản lý đang chọn"},
+    ],
+    "vi-the-mo.png": [
+        {"num": "1", "top": "7%", "left": "70%", "label": "① Thanh trên: 21:35, tiểu khoản ACM, chuông 99+"},
+        {"num": "2", "top": "14.5%", "left": "91%", "label": "② Thanh tab Quản lý: Vị thế mở đang chọn"},
+        {"num": "3", "top": "23%", "left": "91%", "label": "③ Thẻ Tổng giá trị vốn & tổng Lãi/Lỗ tạm tính"},
+        {"num": "4", "top": "31%", "left": "50%", "label": "④ Hàng thao tác: Bộ lọc & Đóng tất cả"},
+        {"num": "5", "top": "35.5%", "left": "91%", "label": "⑤ Tiêu đề bảng 5 cột: Mã HĐ, Giá mua, Thị giá, KL, Lãi/Lỗ"},
+        {"num": "6", "top": "40%", "left": "10%", "label": "⑥ Dòng dữ liệu PL1NYF27 (B6 đang lãi) & nút đóng"},
+        {"num": "7", "top": "90%", "left": "91%", "label": "⑦ Thanh điều hướng dưới: Quản lý đang chọn"},
+    ],
+}
+
+
+def render_ui_figure(alt: str, rel_src: str) -> str:
+    """Render a real MXPro UI screenshot with optional numbered callout pins and click-to-zoom."""
+    filename = Path(rel_src).name
+    img_src = f"../assets/images/{filename}"
+    is_phone = filename in ("so-lenh.png", "vi-the-mo.png")
+    fig_cls = "ui-figure ui-figure-phone" if is_phone else "ui-figure ui-figure-crop"
+    pins = IMAGE_ANNOTATIONS.get(filename, [])
+
+    pins_html = ""
+    toggle_btn_html = ""
+    if pins:
+        pin_spans = "".join(
+            f'<span class="ui-pin" style="top:{p["top"]};left:{p["left"]};" '
+            f'title="{html.escape(p["label"])}" aria-label="{html.escape(p["label"])}">{p["num"]}</span>'
+            for p in pins
+        )
+        pins_html = f'<div class="ui-pins-layer">{pin_spans}</div>'
+        toggle_btn_html = (
+            '<button type="button" class="ui-figure-btn" data-toggle-pins aria-pressed="true">'
+            "Ẩn chú thích số</button>"
+        )
+
+    escaped_alt = html.escape(alt)
+    badge_text = "Giao diện MXPro" if is_phone else "Chi tiết giao diện MXPro"
+
+    return (
+        f'<figure class="{fig_cls}">'
+        f'<div class="ui-figure-toolbar">'
+        f'<span class="ui-figure-badge">{badge_text}</span>'
+        f'<div class="ui-figure-actions">'
+        f"{toggle_btn_html}"
+        f'<button type="button" class="ui-figure-btn" data-img-zoom data-img-src="{img_src}" data-img-title="{escaped_alt}">Phóng to ảnh</button>'
+        f"</div></div>"
+        f'<div class="ui-figure-stage">'
+        f'<div class="ui-figure-media">'
+        f'<img src="{img_src}" alt="{escaped_alt}" loading="lazy" decoding="async" data-img-zoom data-img-src="{img_src}" data-img-title="{escaped_alt}">'
+        f"{pins_html}"
+        f"</div></div>"
+        f'<figcaption class="ui-figure-caption">{escaped_alt} — <em>Bấm vào ảnh để phóng to xem chi tiết</em></figcaption>'
+        f"</figure>"
+    )
+
+
+def render_ch04_side_by_side_widget() -> str:
+    """Render both real MXPro screenshots side-by-side for Chapter 04 Section 2."""
+    return (
+        '<div class="ui-compare-grid" aria-label="So sánh trực tiếp hai màn hình Sổ lệnh và Vị thế mở">'
+        '<figure class="ui-figure ui-figure-compare">'
+        '<div class="ui-figure-toolbar">'
+        '<span class="ui-figure-badge">Tab 1: Sổ lệnh (Orders)</span>'
+        '<button type="button" class="ui-figure-btn" data-img-zoom data-img-src="../assets/images/so-lenh.png" data-img-title="Màn Sổ lệnh MXPro, tiểu khoản ACM, 21:35 ngày 08/12/2026">Phóng to</button>'
+        "</div>"
+        '<div class="ui-figure-stage"><div class="ui-figure-media">'
+        '<img src="../assets/images/so-lenh.png" alt="Màn Sổ lệnh MXPro lúc 21:35 ngày 08/12/2026" loading="lazy" decoding="async" data-img-zoom data-img-src="../assets/images/so-lenh.png" data-img-title="Màn Sổ lệnh MXPro, tiểu khoản ACM, 21:35 ngày 08/12/2026">'
+        "</div></div>"
+        '<figcaption class="ui-figure-caption">Sổ lệnh dạng thẻ: 3 thẻ PL1NYF27 (0/1 Từ chối, 1/1 Khớp hết, 1/1 Khớp hết)</figcaption>'
+        "</figure>"
+        '<figure class="ui-figure ui-figure-compare">'
+        '<div class="ui-figure-toolbar">'
+        '<span class="ui-figure-badge">Tab 2: Vị thế mở (Positions)</span>'
+        '<button type="button" class="ui-figure-btn" data-img-zoom data-img-src="../assets/images/vi-the-mo.png" data-img-title="Màn Vị thế mở MXPro, tiểu khoản ACM, 21:35 ngày 08/12/2026">Phóng to</button>'
+        "</div>"
+        '<div class="ui-figure-stage"><div class="ui-figure-media">'
+        '<img src="../assets/images/vi-the-mo.png" alt="Màn Vị thế mở MXPro lúc 21:35 ngày 08/12/2026" loading="lazy" decoding="async" data-img-zoom data-img-src="../assets/images/vi-the-mo.png" data-img-title="Màn Vị thế mở MXPro, tiểu khoản ACM, 21:35 ngày 08/12/2026">'
+        "</div></div>"
+        '<figcaption class="ui-figure-caption">Vị thế mở dạng bảng: PL1NYF27 • Giá mua 1,343.5 • Thị giá 1,342.1 • KL B6 • Lãi +1,129,180</figcaption>'
+        "</figure>"
+        "</div>"
+    )
 
 
 def parse_markdown_body(
@@ -838,6 +935,15 @@ def parse_generic_blocks(
             i += 1
             continue
 
+        # Standalone Markdown image ![alt](path)
+        im = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)$", stripped)
+        if im:
+            alt_text = im.group(1).strip()
+            img_rel = im.group(2).strip()
+            html_parts.append(render_ui_figure(alt_text, img_rel))
+            i += 1
+            continue
+
         # Display math $$...$$
         if stripped.startswith("$$") and stripped.endswith("$$") and len(stripped) > 4:
             expr = stripped[2:-2].strip()
@@ -864,15 +970,21 @@ def parse_generic_blocks(
                 toc_items.append({"level": 3, "id": hid, "title": clean_title})
                 if chapter_id == "02-so-lenh-orders":
                     close_order_card_if_open()
-                    if re.match(r"^3\.[1-4]\.", clean_title):
-                        warn_cls = " order-type-warn" if "STOP-LIMIT" in clean_title else ""
+                    if re.match(r"^(?:3|8)\.[1-4]\.", clean_title):
+                        warn_cls = " order-type-warn" if ("STOP-LIMIT" in clean_title or "Dừng – Giới hạn" in clean_title) else ""
                         html_parts.append(f'<div class="order-type-card{warn_cls}">')
                         in_order_card = True
 
             html_parts.append(f'<h{level} id="{hid}">{render_inline(raw_title)}</h{level}>')
 
-            # Inject interactive 7-step simulator right under Ch 04 Section 3 heading
-            if chapter_id == "04-moi-quan-he-orders-positions" and clean_title.startswith("3. Ví dụ xuyên suốt 7 bước"):
+            # Inject side-by-side real MXPro screenshots in Ch 04 Section 2
+            if chapter_id == "04-moi-quan-he-orders-positions" and clean_title.startswith("2. Đặt hai ảnh cạnh nhau"):
+                html_parts.append(render_ch04_side_by_side_widget())
+
+            # Inject interactive 7-step simulator right under Ch 04 Section 5 heading
+            if chapter_id == "04-moi-quan-he-orders-positions" and (
+                clean_title.startswith("5. Ví dụ học 7 bước") or clean_title.startswith("3. Ví dụ xuyên suốt 7 bước")
+            ):
                 html_parts.append(get_ch04_seven_step_stepper())
 
             # Inject interactive 6-step flow explorer right under Ch 00 Section 3 heading
@@ -916,12 +1028,11 @@ def parse_generic_blocks(
             bq_joined = "\n".join(bq_lines)
             current_text_buf.append(strip_md(bq_joined))
 
-            # Detect inline Quick Check ("Câu hỏi:" + "Đáp án:")
-            if any("*Câu hỏi:*" in bl or "**Câu hỏi:**" in bl for bl in bq_lines) and any(
-                "*Đáp án:*" in bl or "**Đáp án:**" in bl for bl in bq_lines
-            ):
-                q_lines = [bl for bl in bq_lines if "*Đáp án:*" not in bl and "**Đáp án:**" not in bl]
-                a_lines = [bl for bl in bq_lines if "*Đáp án:*" in bl or "**Đáp án:**" in bl]
+            # Detect inline Quick Check ("Câu hỏi:" + "Đáp án:", or question lines followed by "**Đáp án:**")
+            has_answer = any("*Đáp án:*" in bl or "**Đáp án:**" in bl for bl in bq_lines)
+            q_lines = [bl for bl in bq_lines if bl.strip() and "*Đáp án:*" not in bl and "**Đáp án:**" not in bl]
+            a_lines = [bl for bl in bq_lines if "*Đáp án:*" in bl or "**Đáp án:**" in bl]
+            if has_answer and q_lines and a_lines:
                 q_html = "<br>".join(render_inline(x) for x in q_lines if x)
                 a_html = "<br>".join(render_inline(x) for x in a_lines if x)
                 html_parts.append(
@@ -958,17 +1069,19 @@ def parse_generic_blocks(
             status_col = None
 
             if chapter_id == "07-trang-thai-va-thuat-ngu":
-                ch07_table_idx += 1
-                if ch07_table_idx == 1:
+                header_line = tbl_lines[0]
+                if "Tên trạng thái trên MXPro" in header_line:
                     table_id = "statusLookupTable"
                     filter_ph = "Lọc nhanh 11 trạng thái lệnh (VD: Khớp 1 phần, Đã huỷ, Từ chối)..."
                     status_col = 0
-                elif ch07_table_idx == 2:
+                elif "Mức độ" in header_line and "Tên trạng thái" in header_line:
                     status_col = 1
-                elif ch07_table_idx == 4:
+                elif "Thuật ngữ tiếng Anh" in header_line:
                     table_id = "glossaryLookupTable"
                     filter_ph = "Lọc nhanh 22 thuật ngữ Anh – Việt (VD: Margin, Flat, P&L, Slippage)..."
-            elif chapter_id == "02-so-lenh-orders" and "Trạng thái hiển thị trên MXPro" in tbl_lines[0]:
+            elif chapter_id == "02-so-lenh-orders" and (
+                "Trạng thái trên MXPro" in tbl_lines[0] or "Trạng thái hiển thị trên MXPro" in tbl_lines[0]
+            ):
                 status_col = 0
 
             html_parts.append(
@@ -1059,6 +1172,7 @@ def parse_generic_blocks(
                 or st.startswith(">")
                 or st.startswith("```")
                 or st.startswith("$$")
+                or re.match(r"^!\[([^\]]*)\]\(([^)]+)\)$", st)
                 or re.fullmatch(r"-{3,}", st)
                 or re.match(r"^([-*]|\d+\.)\s+", st)
                 or ("|" in st and i + 1 < n and re.match(r"^\|?[\s:|-]+\|?$", lines[i + 1].strip()))
@@ -1380,7 +1494,7 @@ def parse_chapter_09(
 def extract_glossary_data(ch07_md: str) -> dict[str, Any]:
     """Parse 07_TRANG_THAI_VA_THUAT_NGU.md directly for the Quick Glossary Drawer."""
     lines = ch07_md.splitlines()
-    tables: list[list[list[str]]] = []
+    tables: list[tuple[list[str], list[list[str]]]] = []
     i = 0
     while i < len(lines):
         st = lines[i].strip()
@@ -1389,61 +1503,61 @@ def extract_glossary_data(ch07_md: str) -> dict[str, Any]:
             while i < len(lines) and "|" in lines[i].strip():
                 tbl_lines.append(lines[i])
                 i += 1
-            _, _, rows = parse_table_rows(tbl_lines)
-            tables.append(rows)
+            headers, _, rows = parse_table_rows(tbl_lines)
+            tables.append((headers, rows))
         else:
             i += 1
 
     statuses = []
-    if len(tables) >= 1:
-        for r in tables[0]:
-            if len(r) >= 5:
-                statuses.append(
-                    {
-                        "name": strip_md(r[0]),
-                        "meaning": strip_md(r[1]),
-                        "guide": strip_md(r[2]),
-                        "next": strip_md(r[3]),
-                        "confuse": strip_md(r[4]),
-                    }
-                )
-
     risks = []
-    if len(tables) >= 2:
-        for r in tables[1]:
-            if len(r) >= 4:
-                risks.append(
-                    {
-                        "level": strip_md(r[0]),
-                        "name": strip_md(r[1]),
-                        "meaning": strip_md(r[2]),
-                        "note": strip_md(r[3]),
-                    }
-                )
-
     tifs = []
-    if len(tables) >= 3:
-        for r in tables[2]:
-            if len(r) >= 3:
-                tifs.append(
-                    {
-                        "code": strip_md(r[0]),
-                        "name": strip_md(r[1]),
-                        "desc": strip_md(r[2]),
-                    }
-                )
-
     terms = []
-    if len(tables) >= 4:
-        for r in tables[3]:
-            if len(r) >= 3:
-                terms.append(
-                    {
-                        "en": strip_md(r[0]),
-                        "vi": strip_md(r[1]),
-                        "desc": strip_md(r[2]),
-                    }
-                )
+
+    for headers, rows in tables:
+        h_joined = " | ".join(headers)
+        if "Tên trạng thái trên MXPro" in h_joined:
+            for r in rows:
+                if len(r) >= 5:
+                    statuses.append(
+                        {
+                            "name": strip_md(r[0]),
+                            "meaning": strip_md(r[1]),
+                            "guide": strip_md(r[2]),
+                            "next": strip_md(r[3]),
+                            "confuse": strip_md(r[4]),
+                        }
+                    )
+        elif "Mức độ" in h_joined and "Tên trạng thái" in h_joined:
+            for r in rows:
+                if len(r) >= 4:
+                    risks.append(
+                        {
+                            "level": strip_md(r[0]),
+                            "name": strip_md(r[1]),
+                            "meaning": strip_md(r[2]),
+                            "note": strip_md(r[3]),
+                        }
+                    )
+        elif "Ký hiệu" in h_joined and "Tên tiếng Việt" in h_joined:
+            for r in rows:
+                if len(r) >= 3:
+                    tifs.append(
+                        {
+                            "code": strip_md(r[0]),
+                            "name": strip_md(r[1]),
+                            "desc": strip_md(r[2]),
+                        }
+                    )
+        elif "Thuật ngữ tiếng Anh" in h_joined:
+            for r in rows:
+                if len(r) >= 3:
+                    terms.append(
+                        {
+                            "en": strip_md(r[0]),
+                            "vi": strip_md(r[1]),
+                            "desc": strip_md(r[2]),
+                        }
+                    )
 
     return {"terms": terms, "statuses": statuses, "risks": risks, "tifs": tifs}
 
@@ -1679,7 +1793,8 @@ def build_index_page(
 </section>
 
 <div class="callout callout-info">
-  <p><strong>Lưu ý quan trọng:</strong> Đây là giáo trình tự học và đào tạo nghiệp vụ về <strong>Sổ lệnh (Orders)</strong> và <strong>Quản lý vị thế (Positions)</strong> trên ứng dụng MXPro. Tài liệu chỉ phục vụ mục đích học tập, <strong>không phải</strong> khuyến nghị mua/bán hay hướng dẫn đặt lệnh trên tài khoản thật. Mọi con số về giá và khối lượng đều là số liệu giả định để minh họa.</p>
+  <p><strong>Lưu ý quan trọng:</strong> Đây là giáo trình tự học và đào tạo nghiệp vụ về <strong>Sổ lệnh (Orders)</strong> và <strong>Quản lý vị thế (Positions)</strong> trên ứng dụng MXPro. Tài liệu chỉ phục vụ mục đích học tập, <strong>không phải</strong> khuyến nghị mua/bán hay hướng dẫn đặt lệnh trên tài khoản thật.</p>
+  <p><strong>Chuẩn giao diện thực tế:</strong> Chương 02, 03 và 04 tích hợp ảnh chụp thật của ứng dụng MXPro lúc <strong>21:35 ngày 08/12/2026</strong>, tiểu khoản <strong>ACM</strong>, mã <strong>PL1NYF27</strong> (hỗ trợ bấm phóng to và bật/tắt chú thích số trên ảnh).</p>
 </div>
 
 <h2 style="font-size:1.22rem;color:var(--text-primary);margin:26px 0 8px;">Mục tiêu sau khi hoàn thành 10 chương</h2>
@@ -1832,6 +1947,15 @@ def main() -> None:
 
     CHAPTERS_OUT_DIR.mkdir(parents=True, exist_ok=True)
     JS_OUT_DIR.mkdir(parents=True, exist_ok=True)
+    IMG_OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    # Sync real MXPro UI screenshots into assets/images/ for GitHub Pages deployment
+    copied_images = 0
+    if IMG_SRC_DIR.exists():
+        for img_file in sorted(IMG_SRC_DIR.iterdir()):
+            if img_file.is_file() and img_file.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}:
+                shutil.copy2(img_file, IMG_OUT_DIR / img_file.name)
+                copied_images += 1
 
     # Remove stale old chapter file if present
     old_ch05 = CHAPTERS_OUT_DIR / "05-mxpro-implementation.html"
@@ -1899,7 +2023,7 @@ def main() -> None:
             encoding="utf-8",
         )
 
-    print(f"Built index.html + {len(chapters_parsed)} chapters in {OUT_DIR}")
+    print(f"Built index.html + {len(chapters_parsed)} chapters in {OUT_DIR} ({copied_images} images synced)")
     print(
         f"Indexed {len(search_index)} sections; Glossary: {glossary_counts['terms']} terms, "
         f"{glossary_counts['statuses']} statuses, {len(glossary_data['risks'])} risks, {len(glossary_data['tifs'])} TIFs."

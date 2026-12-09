@@ -270,15 +270,25 @@
     renderMermaidDiagrams();
   }
 
-  function openLightbox(title, svgHtml) {
+  function ensureLightboxModal() {
     let modal = document.getElementById('diagramLightbox');
     if (!modal) {
       modal = document.createElement('div');
       modal.id = 'diagramLightbox';
       modal.className = 'lightbox-modal';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
       modal.innerHTML =
         '<div class="lightbox-inner">' +
-        '<div class="lightbox-header"><span id="lightboxTitle"></span><button type="button" class="icon-btn" id="lightboxCloseBtn">Đóng (Esc)</button></div>' +
+        '<div class="lightbox-header">' +
+        '<span id="lightboxTitle"></span>' +
+        '<div class="lightbox-controls">' +
+        '<button type="button" class="ui-figure-btn" id="lightboxZoomOut" title="Thu nhỏ" style="display:none;">−</button>' +
+        '<span class="lightbox-zoom-pct" id="lightboxZoomPct" style="display:none;">Vừa khung</span>' +
+        '<button type="button" class="ui-figure-btn" id="lightboxZoomIn" title="Phóng to" style="display:none;">+</button>' +
+        '<button type="button" class="ui-figure-btn" id="lightboxZoomReset" title="Đặt lại" style="display:none;">Vừa khung</button>' +
+        '<button type="button" class="icon-btn" id="lightboxCloseBtn">Đóng (Esc)</button>' +
+        '</div></div>' +
         '<div class="lightbox-body" id="lightboxBody"></div>' +
         '</div>';
       document.body.appendChild(modal);
@@ -289,14 +299,119 @@
         modal.classList.remove('open');
       });
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && modal.classList.contains('open')) {
+        if (!modal.classList.contains('open')) return;
+        if (e.key === 'Escape') {
           modal.classList.remove('open');
+        } else if (modal.getAttribute('data-mode') === 'image') {
+          if (e.key === '+' || e.key === '=') {
+            const btn = modal.querySelector('#lightboxZoomIn');
+            if (btn) btn.click();
+          } else if (e.key === '-') {
+            const btn = modal.querySelector('#lightboxZoomOut');
+            if (btn) btn.click();
+          } else if (e.key === '0') {
+            const btn = modal.querySelector('#lightboxZoomReset');
+            if (btn) btn.click();
+          }
         }
       });
     }
+    return modal;
+  }
+
+  function openLightbox(title, svgHtml) {
+    const modal = ensureLightboxModal();
+    modal.setAttribute('data-mode', 'svg');
+    ['#lightboxZoomOut', '#lightboxZoomPct', '#lightboxZoomIn', '#lightboxZoomReset'].forEach(function (sel) {
+      const el = modal.querySelector(sel);
+      if (el) el.style.display = 'none';
+    });
+    const body = modal.querySelector('#lightboxBody');
+    body.classList.remove('is-image-mode');
     modal.querySelector('#lightboxTitle').textContent = title;
-    modal.querySelector('#lightboxBody').innerHTML = svgHtml;
+    body.innerHTML = svgHtml;
     modal.classList.add('open');
+  }
+
+  function openImageLightbox(src, title) {
+    const modal = ensureLightboxModal();
+    modal.setAttribute('data-mode', 'image');
+    const zoomOutBtn = modal.querySelector('#lightboxZoomOut');
+    const zoomInBtn = modal.querySelector('#lightboxZoomIn');
+    const zoomResetBtn = modal.querySelector('#lightboxZoomReset');
+    const zoomPctEl = modal.querySelector('#lightboxZoomPct');
+    [zoomOutBtn, zoomInBtn, zoomResetBtn, zoomPctEl].forEach(function (el) {
+      if (el) el.style.display = '';
+    });
+
+    const body = modal.querySelector('#lightboxBody');
+    body.classList.add('is-image-mode');
+    modal.querySelector('#lightboxTitle').textContent = title || 'Ảnh giao diện MXPro';
+    body.innerHTML = '<div class="lightbox-img-wrap"><img class="lightbox-img" alt=""></div>';
+    const img = body.querySelector('.lightbox-img');
+    img.src = src;
+    img.alt = title || 'Ảnh giao diện MXPro';
+
+    let scale = 0; // 0 = fit-to-screen, >0 = explicit zoom percentage relative to naturalWidth
+    function applyZoom() {
+      if (scale === 0) {
+        img.classList.remove('is-zoomed');
+        img.style.width = '';
+        if (zoomPctEl) zoomPctEl.textContent = 'Vừa khung';
+      } else {
+        img.classList.add('is-zoomed');
+        const baseW = img.naturalWidth || 480;
+        img.style.width = Math.round(baseW * scale) + 'px';
+        if (zoomPctEl) zoomPctEl.textContent = Math.round(scale * 100) + '%';
+      }
+    }
+
+    zoomInBtn.onclick = function () {
+      scale = scale === 0 ? 1.25 : Math.min(3, +(scale + 0.25).toFixed(2));
+      applyZoom();
+    };
+    zoomOutBtn.onclick = function () {
+      if (scale === 0) {
+        scale = 0.75;
+      } else if (scale <= 0.75) {
+        scale = 0;
+      } else {
+        scale = +(scale - 0.25).toFixed(2);
+      }
+      applyZoom();
+    };
+    zoomResetBtn.onclick = function () {
+      scale = 0;
+      applyZoom();
+    };
+    img.onclick = function () {
+      scale = scale === 0 ? 1.5 : 0;
+      applyZoom();
+    };
+
+    applyZoom();
+    modal.classList.add('open');
+  }
+
+  /* ---------- Real MXPro UI Screenshots: Zoom & Pin Toggle ---------- */
+  function initImageFigures() {
+    document.querySelectorAll('[data-img-zoom]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        const src = el.getAttribute('data-img-src') || el.getAttribute('src');
+        const title = el.getAttribute('data-img-title') || el.getAttribute('alt') || 'Ảnh giao diện MXPro';
+        if (src) openImageLightbox(src, title);
+      });
+    });
+
+    document.querySelectorAll('[data-toggle-pins]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const fig = btn.closest('.ui-figure');
+        if (!fig) return;
+        const hidden = fig.classList.toggle('pins-hidden');
+        btn.setAttribute('aria-pressed', hidden ? 'false' : 'true');
+        btn.textContent = hidden ? 'Hiện chú thích số' : 'Ẩn chú thích số';
+      });
+    });
   }
 
   /* ---------- Quick Glossary Drawer ---------- */
@@ -589,6 +704,7 @@
     initTocScrollSpy();
     initCodeCopy();
     renderMermaidDiagrams();
+    initImageFigures();
     initGlossaryDrawer();
     initFlowExplorer();
     initTradeStepper();
